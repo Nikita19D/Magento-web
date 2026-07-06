@@ -1,0 +1,251 @@
+<div class="min-h-screen bg-white text-gray-900 font-sans antialiased"
+  x-data="{
+    cartQty: 0,
+    qty: 1,
+    selectedColor: 'Olive',
+    selectedSize: 'M',
+    flashMessage: '',
+    gallery: [
+      {
+        label: 'Front',
+        thumb: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200&q=80',
+        full: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80'
+      },
+      {
+        label: 'Back',
+        thumb: 'https://images.unsplash.com/photo-1544923246-77307dd654cb?w=200&q=80',
+        full: 'https://images.unsplash.com/photo-1544923246-77307dd654cb?w=1200&q=80'
+      },
+      {
+        label: 'Detail',
+        thumb: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&q=80',
+        full: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=1200&q=80'
+      }
+    ],
+    activeImage: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=80', // Initial full image
+    activeTab: 'description', // For product tabs
+
+    normalizeQty(value) {
+      let parsed = parseInt(value, 10);
+      if (isNaN(parsed) || parsed < 1) {
+        return 1;
+      }
+      return parsed;
+    },
+
+    setImage(item) {
+      this.activeImage = item.full;
+    },
+
+    increaseQty() {
+      this.qty = this.normalizeQty(this.qty) + 1;
+    },
+
+    decreaseQty() {
+      this.qty = Math.max(1, this.normalizeQty(this.qty) - 1);
+    },
+
+    addToCart() {
+      const normalizedQty = this.normalizeQty(this.qty);
+      this.qty = normalizedQty; // Ensure qty is always normalized
+      this.cartQty += normalizedQty;
+      this.flashMessage = 'Added ' + normalizedQty + ' item(s) to cart.';
+      setTimeout(() => this.flashMessage = '', 3000); // Clear message after 3 seconds
+    }
+  }"
+>
+  <div class="bg-gray-800 text-white text-xs py-2">
+    <div class="flex justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span>FREE SHIPPING OVER GBP 75</span>
+      <span>MAGENTO LUMA LEGACY DEMO</span>
+    </div>
+  </div>
+
+  <header class="page-header">
+    <div class="flex items-center justify-between gap-4 py-4 md:py-6 border-b border-gray-200 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <a href="#" class="text-xl md:text-2xl font-bold tracking-wide text-gray-900">MAGENTO STORE</a>
+      <nav class="hidden md:block">
+        <ul class="flex gap-5 text-sm">
+          <li><a href="#" class="text-gray-700 hover:text-gray-900 hover:underline">Women</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-gray-900 hover:underline">Men</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-gray-900 hover:underline">Gear</a></li>
+          <li><a href="#" class="text-gray-700 hover:text-gray-900 hover:underline">Sale</a></li>
+        </ul>
+      </nav>
+      <div class="text-sm">
+        Cart
+        <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] text-xs font-semibold bg-orange-500 text-white rounded-full ml-1" x-text="cartQty">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="text-xs text-gray-600 py-3 md:py-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ul class="flex flex-wrap items-center gap-1 md:gap-2">
+      <li class="inline-flex items-center"><a href="#" class="hover:underline">Home</a></li>
+      <li class="inline-flex items-center">/</li>
+      <li class="inline-flex items-center"><a href="#" class="hover:underline">Men</a></li>
+      <li class="inline-flex items-center">/</li>
+      <li class="inline-flex items-center text-gray-800">Field Anorak</li>
+    </ul>
+  </div>
+
+  <main class="page-main" role="main">
+    <div class="flex flex-col lg:flex-row gap-8 lg:gap-12 pb-8 md:pb-9 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex-1 lg:basis-7/12">
+        <div class="border border-gray-200 mb-3 bg-gray-50 flex items-center justify-center">
+          <img x-bind:src="activeImage" alt="Field Anorak" class="block w-full max-h-[680px] object-cover">
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <template x-for="item in gallery" :key="item.full">
+            <button type="button"
+              class="w-20 h-20 border border-gray-200 bg-white p-0 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+              @click="setImage(item)"
+              x-bind:class="{ 'border-gray-900 ring-1 ring-gray-900 ring-offset-0': item.full === activeImage }"
+            >
+              <img x-bind:src="item.thumb" x-bind:alt="item.label" class="w-full h-full object-cover">
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <div class="flex-1 lg:basis-5/12 min-w-[340px]">
+        <div class="mb-2 text-xs text-gray-600">SKU: FA-2201-OLV</div>
+        <h1 class="mt-0 mb-2 text-3xl md:text-4xl leading-tight font-semibold text-gray-900">Field Anorak</h1>
+        <div class="my-4">
+          <div class="flex items-baseline flex-wrap gap-3">
+            <span class="text-3xl md:text-4xl font-semibold text-gray-900">GBP 128.00</span>
+            <span class="text-gray-500 line-through">GBP 160.00</span>
+          </div>
+        </div>
+
+        <div class="my-4 text-gray-700 text-sm">
+          Classic Luma-style product detail copy for a configurable product.
+        </div>
+
+        <div class="product-options-wrapper" id="product-options-wrapper">
+          <div class="swatch-opt">
+            <div class="mb-4">
+              <strong class="block mb-2 text-sm font-semibold text-gray-800">Color: <span x-text="selectedColor"></span></strong>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="swatch-option color rounded-full min-w-8 min-h-8 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    style="background-color:#5C6B4A" data-color="Olive"
+                    @click="selectedColor = 'Olive'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedColor === 'Olive' }"
+                    x-bind:aria-pressed="selectedColor === 'Olive'" title="Olive"></button>
+                <button type="button" class="swatch-option color rounded-full min-w-8 min-h-8 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    style="background-color:#2B2B2E" data-color="Black"
+                    @click="selectedColor = 'Black'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedColor === 'Black' }"
+                    x-bind:aria-pressed="selectedColor === 'Black'" title="Black"></button>
+                <button type="button" class="swatch-option color rounded-full min-w-8 min-h-8 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    style="background-color:#8A7458" data-color="Tan"
+                    @click="selectedColor = 'Tan'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedColor === 'Tan' }"
+                    x-bind:aria-pressed="selectedColor === 'Tan'" title="Tan"></button>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <strong class="block mb-2 text-sm font-semibold text-gray-800">Size: <span x-text="selectedSize"></span></strong>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="swatch-option text border border-gray-400 bg-white cursor-pointer px-3 leading-9 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    data-size="XS" @click="selectedSize = 'XS'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedSize === 'XS' }"
+                    x-bind:aria-pressed="selectedSize === 'XS'">XS</button>
+                <button type="button" class="swatch-option text border border-gray-400 bg-white cursor-pointer px-3 leading-9 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    data-size="S" @click="selectedSize = 'S'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedSize === 'S' }"
+                    x-bind:aria-pressed="selectedSize === 'S'">S</button>
+                <button type="button" class="swatch-option text border border-gray-400 bg-white cursor-pointer px-3 leading-9 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    data-size="M" @click="selectedSize = 'M'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedSize === 'M' }"
+                    x-bind:aria-pressed="selectedSize === 'M'">M</button>
+                <button type="button" class="swatch-option text border border-gray-400 bg-white cursor-pointer px-3 leading-9 text-sm focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2"
+                    data-size="L" @click="selectedSize = 'L'"
+                    x-bind:class="{ 'border-gray-900 ring-2 ring-gray-900': selectedSize === 'L' }"
+                    x-bind:aria-pressed="selectedSize === 'L'">L</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="product-add-form" id="product_addtocart_form" action="#" method="post">
+          <input type="hidden" name="product" value="FA-2201-OLV">
+          <input type="hidden" name="selected_configurable_option" value="">
+          <input type="hidden" name="form_key" value="demo_form_key">
+
+          <div class="mt-6">
+            <fieldset class="border-0 m-0 p-0">
+              <div class="flex flex-col md:flex-row items-start md:items-center gap-2 mb-2 md:mb-0 md:mr-3">
+                <label class="block text-sm font-medium" for="qty"><span>Qty</span></label>
+                <div class="inline-flex border border-gray-300 rounded overflow-hidden">
+                  <button type="button" class="w-10 h-10 border-0 text-center bg-white cursor-pointer text-lg text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                    @click="decreaseQty()">-</button>
+                  <input id="qty" name="qty" type="number" min="1" step="1" x-model.number="qty"
+                    class="w-10 h-10 border-x border-gray-300 text-center focus:outline-none">
+                  <button type="button" class="w-10 h-10 border-0 text-center bg-white cursor-pointer text-lg text-gray-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                    @click="increaseQty()">+</button>
+                </div>
+              </div>
+              <div class="actions mt-4 md:mt-0">
+                <button type="button" class="inline-flex items-center justify-center border-0 bg-orange-500 hover:bg-orange-600 text-white h-11 px-6 uppercase text-sm font-bold cursor-pointer transition-colors duration-200 ease-in-out w-full md:w-auto"
+                  @click="addToCart()">
+                  <span>Add to Cart</span>
+                </button>
+              </div>
+            </fieldset>
+            <div class="text-green-700 text-sm mt-3">In stock</div>
+            <div class="min-h-6 text-sm text-green-700 mt-3" x-text="flashMessage" x-show="flashMessage.length > 0"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-200 mt-8 md:mt-10" x-data="{ activeTab: 'description' }">
+      <ul class="flex flex-nowrap overflow-x-auto border-b border-gray-200">
+        <li class="border-r border-gray-200"
+          x-bind:class="{ 'text-gray-900 font-bold border-b-2 border-gray-900': activeTab === 'description' }">
+          <a href="#description" class="block px-4 py-3 text-sm text-gray-700 hover:text-gray-900 font-medium"
+            @click.prevent="activeTab = 'description'">Description</a>
+        </li>
+        <li class="border-r border-gray-200"
+          x-bind:class="{ 'text-gray-900 font-bold border-b-2 border-gray-900': activeTab === 'additional' }">
+          <a href="#additional" class="block px-4 py-3 text-sm text-gray-700 hover:text-gray-900 font-medium"
+            @click.prevent="activeTab = 'additional'">Additional Information</a>
+        </li>
+        <li
+          x-bind:class="{ 'text-gray-900 font-bold border-b-2 border-gray-900': activeTab === 'reviews' }">
+          <a href="#reviews" class="block px-4 py-3 text-sm text-gray-700 hover:text-gray-900 font-medium"
+            @click.prevent="activeTab = 'reviews'">Reviews</a>
+        </li>
+      </ul>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5 text-gray-700">
+        <div x-show="activeTab === 'description'" x-cloak>
+          <p>Standard legacy Luma tab content area for product description.</p>
+        </div>
+
+        <div x-show="activeTab === 'additional'" x-cloak>
+          <table class="w-full max-w-xl border-collapse">
+            <tbody>
+              <tr><th class="text-left border-b border-gray-200 py-2 font-semibold pr-4">Material</th><td class="text-left border-b border-gray-200 py-2">6oz waxed cotton</td></tr>
+              <tr><th class="text-left border-b border-gray-200 py-2 font-semibold pr-4">Fit</th><td class="text-left border-b border-gray-200 py-2">Regular</td></tr>
+              <tr><th class="text-left border-b border-gray-200 py-2 font-semibold pr-4">Care</th><td class="text-left border-b border-gray-200 py-2">Wipe clean</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div x-show="activeTab === 'reviews'" x-cloak>
+          <p>Reviews block placeholder.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="border-t border-gray-200 mt-8 md:mt-12 py-6 text-xs text-gray-600 flex flex-col sm:flex-row justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 gap-2">
+      <span>Copyright 2026 Magento Demo</span>
+      <span>Legacy Luma with RequireJS, jQuery, Knockout and mage-init patterns</span>
+    </div>
+  </footer>
+</div>S
